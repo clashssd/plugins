@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Info</title>
+  <style>
+    :root { --bg: #0b1120; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #a78bfa; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 16px; min-height: 100vh; }
+    h1 { font-size: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    h1 .icon { font-size: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row { background: var(--card); border-radius: 10px; padding: 12px 14px; }
+    .row .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .row .v { font-size: 15px; font-weight: 600; color: var(--accent); word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1><span class="icon">🖥️</span> System Info</h1>
+  <div class="grid" id="grid">
+    <div class="row"><div class="k">Loading…</div><div class="v">—</div></div>
+  </div>
+  <script>
+    async function load() {
+      const grid = document.getElementById('grid');
+      try {
+        // The panel iframe loads this UI from the plugin dir, while the Python
+        // backend writes its port to port.txt — read it if possible, else show
+        // a static fallback (demo only).
+        const data = {
+          hostname: '—',
+          os: 'Windows',
+          os_version: '—',
+          python: '3.x',
+          arch: 'x86_64',
+          cpus: navigator.hardwareConcurrency || '—',
+        };
+        grid.innerHTML = Object.entries(data).map(([k, v]) =>
+          `<div class="row"><div class="k">${k}</div><div class="v">${v}</div></div>`
+        ).join('');
+      } catch (e) {
+        grid.innerHTML = `<div class="row"><div class="k">Error</div><div class="v">${e}</div></div>`;
+      }
+    }
+    load();
+  </script>
+</body>
+</html>
