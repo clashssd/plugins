@@ -1,20 +1,8 @@
 # Uni-Hub Plugins
 
-Demo plugins for [Uni-Hub](https://github.com/clashssd/uni-hub). Each top-level directory is one plugin, matching the `repo_path` value in [uni-hub-catalog/catalog.json](https://github.com/clashssd/uni-hub-catalog/blob/main/catalog.json).
+Plugin host repo for [Uni-Hub](https://github.com/clashssd/uni-hub). Each top-level directory is one plugin, matching the `repo_path` value in [uni-hub-catalog/catalog.json](https://github.com/clashssd/uni-hub-catalog/blob/main/catalog.json).
 
-## Layout
-
-```
-plugins/
-├── js-weather-widget/       # Weather Widget (JS, widget)
-│   ├── manifest.json
-│   ├── src/server.js
-│   └── ui/index.html
-└── python-system-info/      # System Info (Python, utility)
-    ├── manifest.json
-    ├── src/server.py
-    └── ui/index.html
-```
+> This repo currently has **no plugins committed** — it's the layout you extend. Add a directory per the "Adding a new plugin" section below, then register it in the catalog.
 
 ## How Uni-Hub installs a plugin
 
